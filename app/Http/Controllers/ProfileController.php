@@ -1,75 +1,51 @@
 <?php
 
-namespace App\Http\Controllers\Company;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\Vacancy;
+use App\Http\Requests\ProfileUpdateRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
 
-class VacancyController extends Controller
+class ProfileController extends Controller
 {
-    private function company()
+    public function edit(Request $request): View
     {
-        $company = auth()->user()->company;
-        abort_if(!$company, 403, 'Profil perusahaan belum ada.');
-        return $company;
+        return view('profile.edit', [
+            'user' => $request->user(),
+        ]);
     }
 
-    private function ownedBy(Vacancy $vacancy): void
+    public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        abort_if($vacancy->company_id !== $this->company()->id, 403);
+        $request->user()->fill($request->validated());
+
+        if ($request->user()->isDirty('email')) {
+            $request->user()->email_verified_at = null;
+        }
+
+        $request->user()->save();
+
+        return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
-    private function rules(): array
+    public function destroy(Request $request): RedirectResponse
     {
-        return [
-            'judul'     => 'required|string|max:255',
-            'deskripsi' => 'required|string',
-            'lokasi'    => 'required|string|max:255',
-            'tipe'      => 'required|in:magang,part-time',
-            'deadline'  => 'required|date|after_or_equal:today',
-            'status'    => 'required|in:buka,tutup',
-        ];
-    }
+        $request->validateWithBag('userDeletion', [
+            'password' => ['required', 'current_password'],
+        ]);
 
-    public function index()
-    {
-        $vacancies = $this->company()->vacancies()
-            ->withCount('applications')->latest()->paginate(10);
-        return view('company.vacancies.index', compact('vacancies'));
-    }
+        $user = $request->user();
 
-    public function create()
-    {
-        return view('company.vacancies.create');
-    }
+        Auth::logout();
 
-    public function store(Request $request)
-    {
-        $this->company()->vacancies()->create($request->validate($this->rules()));
-        return redirect()->route('company.vacancies.index')
-            ->with('success', 'Lowongan berhasil dibuat.');
-    }
+        $user->delete();
 
-    public function edit(Vacancy $vacancy)
-    {
-        $this->ownedBy($vacancy);
-        return view('company.vacancies.edit', compact('vacancy'));
-    }
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    public function update(Request $request, Vacancy $vacancy)
-    {
-        $this->ownedBy($vacancy);
-        $vacancy->update($request->validate($this->rules()));
-        return redirect()->route('company.vacancies.index')
-            ->with('success', 'Lowongan berhasil diperbarui.');
-    }
-
-    public function destroy(Vacancy $vacancy)
-    {
-        $this->ownedBy($vacancy);
-        $vacancy->delete();
-        return redirect()->route('company.vacancies.index')
-            ->with('success', 'Lowongan dihapus.');
+        return Redirect::to('/');
     }
 }

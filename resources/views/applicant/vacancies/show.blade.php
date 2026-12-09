@@ -3,16 +3,16 @@
     <div class="max-w-3xl py-8 mx-auto sm:px-6 lg:px-8">
 
         @if (session('error'))
-            <div class="p-3 mb-4 text-red-800 bg-red-100 rounded">{{ session('error') }}</div>
+            <div class="p-3 mb-4 text-red-800 bg-red-100 rounded-lg">{{ session('error') }}</div>
         @endif
 
-        <div class="p-6 mb-6 bg-white rounded shadow">
+        <div class="p-6 mb-6 bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
             <p class="text-gray-600">{{ $vacancy->company->nama_perusahaan }} · {{ $vacancy->lokasi }} · {{ ucfirst($vacancy->tipe) }}</p>
             <p class="mb-4 text-sm text-gray-500">Deadline: {{ $vacancy->deadline->format('d-m-Y') }}</p>
             <div class="whitespace-pre-line">{{ $vacancy->deskripsi }}</div>
         </div>
 
-        <div class="p-6 bg-white rounded shadow">
+        <div class="p-6 bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
             @if ($applied)
                 <p class="text-green-700">Kamu sudah melamar lowongan ini.
                     <a href="{{ route('applicant.applications.index') }}" class="underline">Lihat status</a></p>

@@ -5,9 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
+                    <span class="text-lg font-bold text-indigo-600">Bursa<span class="text-gray-800">Magang</span></span>
                 </div>
 
                 <!-- Navigation Links -->
@@ -27,6 +25,10 @@
                         <x-nav-link :href="route('applicant.applications.index')" :active="request()->routeIs('applicant.applications.*')">
                             Lamaran Saya
                         </x-nav-link>
+                    @endif
+                    @if (auth()->user()->role === 'admin')
+                        <x-nav-link :href="route('admin.users')" :active="request()->routeIs('admin.users*')">Kelola User</x-nav-link>
+                        <x-nav-link :href="route('admin.vacancies')" :active="request()->routeIs('admin.vacancies*')">Semua Lowongan</x-nav-link>
                     @endif
                 </div>
             </div>

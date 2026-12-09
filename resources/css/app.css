@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    body { font-family: 'Figtree', sans-serif; }
+
+    table { width: 100%; }
+    thead tr {
+        background-color: #eef2ff;
+        color: #3730a3;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+    }
+    th { font-weight: 600; }
+    tbody tr { transition: background-color 0.15s; }
+    tbody tr:hover { background-color: #f8fafc; }
+
+    select, input[type="text"], input[type="date"], textarea {
+        border-radius: 0.5rem;
+    }
+}

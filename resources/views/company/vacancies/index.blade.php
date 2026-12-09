@@ -2,13 +2,13 @@
     <x-slot name="header"><h2 class="text-xl font-semibold">Lowongan Saya</h2></x-slot>
     <div class="py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
         @if (session('success'))
-            <div class="p-3 mb-4 text-green-800 bg-green-100 rounded">{{ session('success') }}</div>
+            <div class="p-3 mb-4 text-green-800 bg-green-100 rounded-lg">{{ session('success') }}</div>
         @endif
 
         <a href="{{ route('company.vacancies.create') }}"
-           class="inline-block px-4 py-2 mb-4 text-white bg-gray-800 rounded">+ Tambah Lowongan</a>
+           class="inline-block px-4 py-2 mb-4 text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg font-medium">+ Tambah Lowongan</a>
 
-        <div class="overflow-x-auto bg-white rounded shadow">
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
             <table class="min-w-full text-sm">
                 <thead class="text-left bg-gray-100">
                     <tr>
@@ -24,7 +24,11 @@
                         <td class="p-3">{{ ucfirst($v->tipe) }}</td>
                         <td class="p-3">{{ $v->deadline->format('d-m-Y') }}</td>
                         <td class="p-3">{{ ucfirst($v->status) }}</td>
-                        <td class="p-3">{{ $v->applications_count }}</td>
+                        <td class="p-3">
+                            <a href="{{ route('company.applications.index', $v) }}" class="text-blue-600 underline">
+                                {{ $v->applications_count }} pelamar
+                            </a>
+                        </td>
                         <td class="flex gap-3 p-3">
                             <a href="{{ route('company.vacancies.edit', $v) }}" class="text-blue-600">Edit</a>
                             <form method="POST" action="{{ route('company.vacancies.destroy', $v) }}"

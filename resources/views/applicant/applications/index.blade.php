@@ -2,10 +2,10 @@
     <x-slot name="header"><h2 class="text-xl font-semibold">Lamaran Saya</h2></x-slot>
     <div class="py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
         @if (session('success'))
-            <div class="p-3 mb-4 text-green-800 bg-green-100 rounded">{{ session('success') }}</div>
+            <div class="p-3 mb-4 text-green-800 bg-green-100 rounded-lg">{{ session('success') }}</div>
         @endif
 
-        <div class="overflow-x-auto bg-white rounded shadow">
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
             <table class="min-w-full text-sm">
                 <thead class="text-left bg-gray-100">
                     <tr><th class="p-3">Lowongan</th><th class="p-3">Perusahaan</th>
@@ -25,7 +25,7 @@
                         <td class="p-3">{{ $a->vacancy->judul }}</td>
                         <td class="p-3">{{ $a->vacancy->company->nama_perusahaan }}</td>
                         <td class="p-3">{{ $a->created_at->format('d-m-Y') }}</td>
-                        <td class="p-3"><span class="px-2 py-1 rounded {{ $color }}">{{ $a->status }}</span></td>
+                        <td class="p-3"><span class="px-3 py-1 text-xs font-semibold rounded-full {{ $color }}">{{ $a->status }}</span></td>
                     </tr>
                 @empty
                     <tr><td colspan="4" class="p-4 text-center text-gray-500">Belum ada lamaran.</td></tr>

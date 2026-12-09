@@ -10,12 +10,12 @@
                 <option value="magang" @selected(request('tipe') === 'magang')>Magang</option>
                 <option value="part-time" @selected(request('tipe') === 'part-time')>Part-time</option>
             </select>
-            <button class="px-4 py-2 text-white bg-gray-800 rounded">Cari</button>
+            <button class="px-4 py-2 text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg font-medium">Cari</button>
         </form>
 
         <div class="grid gap-4 md:grid-cols-3">
             @forelse ($vacancies as $v)
-                <div class="p-4 bg-white rounded shadow">
+                <div class="p-4 bg-white rounded-xl shadow-sm ring-1 ring-gray-200">
                     <h3 class="font-semibold">{{ $v->judul }}</h3>
                     <p class="text-sm text-gray-600">{{ $v->company->nama_perusahaan }}</p>
                     <p class="mt-2 text-sm">{{ $v->lokasi }} · {{ ucfirst($v->tipe) }}</p>
