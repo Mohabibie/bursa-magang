@@ -15,6 +15,19 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if (auth()->user()->role === 'company')
+                        <x-nav-link :href="route('company.vacancies.index')" :active="request()->routeIs('company.vacancies.*')">
+                            Lowongan Saya
+                        </x-nav-link>
+                    @endif
+                    @if (auth()->user()->role === 'applicant')
+                        <x-nav-link :href="route('applicant.vacancies.index')" :active="request()->routeIs('applicant.vacancies.*')">
+                            Cari Lowongan
+                        </x-nav-link>
+                        <x-nav-link :href="route('applicant.applications.index')" :active="request()->routeIs('applicant.applications.*')">
+                            Lamaran Saya
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 

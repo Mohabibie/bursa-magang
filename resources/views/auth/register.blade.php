@@ -9,6 +9,15 @@
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
+        <div class="mt-4">
+            <x-input-label for="role" value="Daftar sebagai" />
+            <select id="role" name="role" class="block w-full mt-1 border-gray-300 rounded-md shadow-sm">
+                <option value="applicant" @selected(old('role') === 'applicant')>Pelamar (Mahasiswa)</option>
+                <option value="company" @selected(old('role') === 'company')>Perusahaan</option>
+            </select>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </div>
+
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
