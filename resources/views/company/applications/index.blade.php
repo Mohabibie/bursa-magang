@@ -9,8 +9,8 @@
 
         <div class="flex gap-3 mb-4">
             <a href="{{ route('company.vacancies.index') }}" class="text-blue-600">← Kembali</a>
-            <a href="{{ route('company.applications.pdf', $vacancy) }}"
-               class="px-3 py-1 text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg font-medium">Cetak PDF</a>
+            <a href="{{ route('company.applications.pdf', $vacancy) }}" target="_blank"
+                class="px-3 py-1 text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">Cetak PDF</a>
         </div>
 
         <div class="overflow-x-auto bg-white rounded-xl shadow-sm ring-1 ring-gray-200">

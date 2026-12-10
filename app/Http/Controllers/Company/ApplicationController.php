@@ -55,6 +55,6 @@ class ApplicationController extends Controller
         $vacancy->load('company');
 
         return Pdf::loadView('company.applications.pdf', compact('vacancy', 'applications'))
-            ->download('rekap-pelamar-' . Str::slug($vacancy->judul) . '.pdf');
+            ->stream('rekap-pelamar-' . Str::slug($vacancy->judul) . '.pdf');
     }
 }
